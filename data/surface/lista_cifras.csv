@@ -54,6 +54,6 @@ Preguntas parciales,4,matriz_trazabilidad_eda.csv,—
 Preguntas no viables,10,reporte_no_viabilidad.csv,—
 Figuras del cuaderno,55,LOG_EJECUCION.json,—
 Archivos de evidencia del cuaderno,57,LOG_EJECUCION.json,—
-Pruebas automatizadas,80,tests/,—
+Pruebas automatizadas,90,tests/,—
 Razon toneladas portuarias sobre peso aduanero,"1,16",vista_integrada_mensual.parquet,P30
 Correlacion en variaciones entre dominios,"0,115",vista_integrada_mensual.parquet,P30

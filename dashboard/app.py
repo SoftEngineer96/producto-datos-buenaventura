@@ -580,24 +580,33 @@ elif page == "Integración y modelos":
     objectives = sorted(data.model_metrics["objetivo"].unique())
     windows = sorted(int(value) for value in data.model_metrics["ventana"].unique())
     with model_left:
-        objective = st.selectbox("Indicador modelado", objectives)
-        window = st.selectbox("Ventana mínima de entrenamiento", windows, index=len(windows) - 1)
+        # La vista abre en el indicador que sí tiene un modelo ganador.
+        default_objective = (
+            objectives.index("toneladas_totales") if "toneladas_totales" in objectives else 0
+        )
+        objective = st.selectbox("Indicador modelado", objectives, index=default_objective)
+        window = st.selectbox("Cortes evaluados", windows, index=0)
     model_view = data.model_metrics.loc[
         (data.model_metrics["objetivo"] == objective) & (data.model_metrics["ventana"] == window)
     ].sort_values("wape_pct")
     best = model_view.iloc[0]
     with model_right:
         m1, m2, m3 = st.columns(3)
-        m1.metric("Mejor modelo", str(best["modelo"]).upper())
+        m1.metric("Menor error", str(best["modelo"]).upper())
         m2.metric("WAPE", f"{fmt_number(float(best['wape_pct']))} %")
         m3.metric("Skill vs. Naive 12", f"{fmt_number(float(best['skill_vs_naive12_pct']))} %")
+        if objective == "ton_contenerizada":
+            st.caption(
+                "Sin ganador estable: a 24 cortes gana naive_1 y a 36 Ridge lo supera por muy "
+                "poco. Este indicador se entrega sin modelo."
+            )
 
     model_chart = (
         alt.Chart(
             model_view,
             title=alt.TitleParams(
                 "Error fuera de muestra por modelo",
-                subtitle=[f"WAPE % · {objective} · ventana {window} meses · menor es mejor"],
+                subtitle=[f"WAPE % · {objective} · {window} cortes · menor es mejor"],
                 anchor="start",
             ),
         )

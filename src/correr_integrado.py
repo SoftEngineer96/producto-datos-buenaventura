@@ -303,6 +303,23 @@ def main() -> None:
                            "fecha_evaluacion": "2026-08-06"})
         anotar(p, S / "reporte_no_viabilidad.csv", estado="no viable",
                hallazgo=f"Sin fuente pública para {tema}", limitacion=razon_nv)
+    # P05 y P40 también cierran como no viables y deben constar en el mismo reporte.
+    no_viables.insert(0, {
+        "pregunta": "P05", "tema": "horarios, arribos, zarpes, fondeos y permanencias",
+        "estado": "NO VIABLE", "razon": razon_nv,
+        "fuentes_evaluadas": "DIMAR, Portal Logístico, datos.gov.co, AIS comercial",
+        "que_haria_falta": "Serie tabular de DIMAR o convenio con terminal, "
+                           "o presupuesto para AIS",
+        "fecha_evaluacion": "2026-08-06"})
+    no_viables.append({
+        "pregunta": "P40", "tema": "condiciones meteorológicas y cambios en la carga",
+        "estado": "NO VIABLE",
+        "razon": "IDEAM publica por estación y no se validó una representativa de la bahía; "
+                 "DIMAR no ofrece una serie histórica descargable de oleaje y marea. "
+                 "Solo el ONI quedó integrado, como contexto.",
+        "fuentes_evaluadas": "IDEAM, DIMAR, NOAA (ONI)",
+        "que_haria_falta": "Seleccionar una estación del IDEAM y validar su cobertura",
+        "fecha_evaluacion": "2026-08-06"})
     nv = pd.DataFrame(no_viables)
     T(nv, "reporte_no_viabilidad.csv")
     anotar("P05", S / "reporte_no_viabilidad.csv", estado="no viable",

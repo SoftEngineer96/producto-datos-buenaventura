@@ -76,11 +76,12 @@ Eso convirtió un dominio que parecía inviable en uno con 102 observaciones men
 ### El puerto va por delante de la aduana
 
 El tráfico portuario llega hasta **junio de 2026**; los microdatos aduaneros hasta
-**mayo**. El puerto publica con menos rezago.
+**mayo**. En la fecha de corte, el puerto tenía un mes más publicado.
 
 Consecuencia práctica: el dato portuario no sirve como predictor contemporáneo del CIF,
 porque cuando se pronostica el CIF de un mes tampoco está publicado el puerto de ese mes.
-Ambos comparten el mismo rezago de publicación.
+El calendario del proyecto registra 45 días de rezago
+para el DANE y 60 para Supertransporte.
 
 ### El modelo funciona para toneladas totales y no para carga contenerizada
 
